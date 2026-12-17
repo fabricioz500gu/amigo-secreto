@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo secreto</title>
+<meta name="claude:search" content="Formulário simples de cadastro para amigo secreto. A pessoa escreve nome, sobrenome, WhatsApp e três sugestões de presente com valor mínimo de R$ 200, confere e envia o cadastro ao organizador por uma mensagem pronta no WhatsApp. Letras e botões grandes, em vermelho de Natal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1ee,#160b0d);--card:light-dark(#fff,#24131a);--ink:light-dark(#1d1416,#f7eeee);--soft:light-dark(#5b4a4d,#cdb9bb);--red:#b3202a;--redk:light-dark(#b3202a,#ff7b84);--green:light-dark(#1d6b3a,#6fd29a);--wa:#128c4a;--line:light-dark(#d9cccc,#4a3036);--gold:#f2c14e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff}
+.top{max-width:860px;margin:auto;padding:28px 20px 34px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:center}
+h1{font-size:clamp(38px,7vw,52px);line-height:1.05;margin:0 0 10px}
+header p{margin:0;font-size:20px;max-width:36ch}
+main{max-width:860px;margin:auto;padding:24px 16px 60px;display:grid;gap:24px}
+section{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:24px}
+h2{font-size:28px;line-height:1.15;margin:0 0 6px}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-size:22px;margin-right:10px;vertical-align:2px}
+.hint{color:var(--soft);margin:0 0 10px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input{width:100%;font:inherit;font-size:21px;padding:12px 14px;min-height:56px;border:2px solid var(--line);border-radius:12px;background:light-dark(#fff,#1a0e12);color:var(--ink)}
+input:focus,button:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+input[aria-invalid=true]{border-color:var(--redk);border-width:3px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 16px}
+.gift{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:0 14px;padding:4px 16px 16px;border-radius:14px;background:light-dark(#fbf6f4,#1c0f13);margin-top:14px}
+.gift h3{grid-column:1/-1;margin:12px 0 0;font-size:20px;color:var(--redk)}
+@media(max-width:560px){.top{grid-template-columns:1fr 90px}.gift{grid-template-columns:1fr}}
+button,.wa{font:inherit;font-size:24px;font-weight:700;min-height:68px;padding:14px 26px;border-radius:14px;border:0;cursor:pointer;background:var(--red);color:#fff;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;text-align:center}
+.wa{background:var(--wa)}
+button.sec{background:transparent;color:var(--ink);border:2px solid var(--line);font-size:20px;min-height:56px}
+.actions{display:grid;gap:12px;margin-top:22px}
+.msg{margin-top:16px;padding:14px 16px;border-radius:12px;font-weight:700;background:light-dark(#fbe4e6,#3a1418);color:var(--redk)}
+.msg:empty{display:none}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:20px}
+dt{color:var(--soft)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.steps{margin:0;padding-left:1.3em}.steps li{margin:6px 0}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--soft);font-size:16px;padding:0 16px 40px}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div>
+    <h1>Amigo secreto</h1>
+    <p>Preencha seu nome e três ideias de presente. O resultado do sorteio chega depois, pelo WhatsApp.</p>
+  </div>
+  <svg viewBox="0 0 120 120" aria-hidden="true" width="100%">
+    <rect x="14" y="48" width="92" height="64" rx="6" fill="#fff"/>
+    <rect x="8" y="34" width="104" height="22" rx="5" fill="#ffe7e8"/>
+    <rect x="52" y="34" width="16" height="78" fill="#f2c14e"/>
+    <path d="M60 34c-10-22-34-22-30-8 3 9 20 8 30 8zM60 34c10-22 34-22 30-8-3 9-20 8-30 8z" fill="none" stroke="#f2c14e" stroke-width="7" stroke-linejoin="round"/>
+  </svg>
+</div></header>
+
+<main>
+  <section id="formBox">
+    <h2><span class="num">1</span>Seus dados</h2>
+    <p class="hint">Cada presente precisa valer <b>no mínimo R$ 200</b>.</p>
+    <form id="f" novalidate>
+      <div class="row2">
+        <div><label for="nome">Primeiro nome</label><input id="nome" autocomplete="given-name"></div>
+        <div><label for="sobrenome">Sobrenome</label><input id="sobrenome" autocomplete="family-name"></div>
+      </div>
+      <label for="fone">Seu WhatsApp com DDD</label>
+      <input id="fone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="11 91234-5678">
+      <div id="gifts"></div>
+      <div class="actions"><button type="submit">Continuar</button></div>
+      <div id="err" class="msg" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="sendBox" class="hidden">
+    <h2><span class="num">2</span>Confira e envie</h2>
+    <p class="hint">Veja se está tudo certo.</p>
+    <dl id="resumo"></dl>
+    <div class="actions">
+      <a id="wa" class="wa" href="#" target="_blank" rel="noopener">
+        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+        Enviar pelo WhatsApp
+      </a>
+      <button type="button" class="sec" id="back">Voltar e corrigir</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Como funciona</h2>
+    <ol class="steps">
+      <li>Preencha seus dados e aperte <b>Continuar</b>.</li>
+      <li>Aperte <b>Enviar pelo WhatsApp</b>. A mensagem já vai pronta: é só apertar a setinha de enviar.</li>
+      <li>No dia do sorteio, você recebe pelo WhatsApp quem você tirou e as sugestões de presente.</li>
+    </ol>
+  </section>
+</main>
+<footer>Seus dados vão só para o organizador do amigo secreto, pelo WhatsApp.</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const ORG='5511978406341',MIN=200;
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=s=>{s=String(s).replace(/[^\d,.]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)};
+const fmtFone=d=>`(${d.slice(0,2)}) ${d.slice(2,-4)}-${d.slice(-4)}`;
+
+$('gifts').innerHTML=[1,2,3].map(n=>`<div class="gift"><h3>Presente ${n}</h3>
+<div><label for="p${n}">O que é</label><input id="p${n}"></div>
+<div><label for="v${n}">Valor (R$)</label><input id="v${n}" inputmode="decimal" placeholder="200"></div></div>`).join('');
+
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();$('err').textContent='';
+  for(const el of document.querySelectorAll('#f input'))el.removeAttribute('aria-invalid');
+  const bad=(id,t)=>{$(id).setAttribute('aria-invalid','true');$(id).focus();$('err').textContent=t};
+  const d={nome:$('nome').value.trim(),sobrenome:$('sobrenome').value.trim(),fone:$('fone').value.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,''),g:[]};
+  if(!d.nome)return bad('nome','Escreva seu primeiro nome.');
+  if(!d.sobrenome)return bad('sobrenome','Escreva seu sobrenome.');
+  if(!/^\d{10,11}$/.test(d.fone))return bad('fone','Escreva seu WhatsApp com DDD. Exemplo: 11 91234-5678');
+  for(const n of[1,2,3]){
+    const p=$('p'+n).value.trim(),v=num($('v'+n).value);
+    if(!p)return bad('p'+n,`Escreva o presente ${n}.`);
+    if(!(v>=MIN))return bad('v'+n,`O presente ${n} precisa valer no mínimo R$ 200.`);
+    d.g.push([p,Math.round(v*100)/100]);
+  }
+  const rows=[['Nome',d.nome+' '+d.sobrenome],['WhatsApp',fmtFone(d.fone)],...d.g.map(([p,v],i)=>[`Presente ${i+1}`,`${p} (${brl(v)})`])];
+  $('resumo').replaceChildren(...rows.flatMap(([k,v])=>{const t=document.createElement('dt'),s=document.createElement('dd');t.textContent=k;s.textContent=v;return[t,s]}));
+  const txt=['*AMIGO SECRETO - CADASTRO*',`Nome: ${d.nome}`,`Sobrenome: ${d.sobrenome}`,`WhatsApp: ${fmtFone(d.fone)}`,...d.g.map(([p,v],i)=>`Presente ${i+1}: ${p} - ${brl(v)}`)].join('\n');
+  $('wa').href=`https://wa.me/${ORG}?text=${encodeURIComponent(txt)}`;
+  $('formBox').classList.add('hidden');$('sendBox').classList.remove('hidden');
+  scrollTo({top:0});$('wa').focus();
+});
+$('back').addEventListener('click',()=>{$('sendBox').classList.add('hidden');$('formBox').classList.remove('hidden');$('nome').focus()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
