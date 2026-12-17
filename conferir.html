@@ -26,6 +26,10 @@ li b{font-size:20px}li small{display:block;color:var(--soft);font-size:15px}
 li.bad{border-color:var(--redk)}li.bad small{color:var(--redk)}
 li.ok{border-color:var(--green)}
 .hint{color:var(--soft);margin:0 0 6px}
+.btn,a.wa{font:inherit;font-size:22px;font-weight:700;min-height:64px;width:100%;border:0;border-radius:14px;background:var(--red);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:12px}
+.btn:disabled{opacity:.5}
+a.wa{background:#128c4a}a.wa.sent{background:#777}
+#envios li{border:0;padding:0}
 </style>
 </head>
 <body>
@@ -47,6 +51,13 @@ li.ok{border-color:var(--green)}
   </section>
   <section><h2>Já se cadastraram</h2><ul id="ok"></ul></section>
   <section id="faltaBox" hidden><h2>Ainda não se cadastraram</h2><ul id="falta"></ul></section>
+  <section>
+    <h2>2. Sorteio</h2>
+    <p class="hint" id="sHint">Quando todos tiverem se cadastrado, aperte o botão. Só entram os cadastros certos.</p>
+    <button id="sortear" class="btn">Fazer o sorteio</button>
+    <p class="hint" id="sInfo" style="margin-top:14px"></p>
+    <ul id="envios"></ul>
+  </section>
 </main>
 <script>
 {
@@ -55,6 +66,30 @@ const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 const campo=(b,n)=>(b.match(new RegExp('^\\s*'+n+':\\s*(.+)$','mi'))||[])[1]?.trim();
 const li=(cls,title,sub)=>{const e=document.createElement('li');e.className=cls;const b=document.createElement('b');b.textContent=title;e.append(b);if(sub){const s=document.createElement('small');s.textContent=sub;e.append(s)}return e};
+
+let ok=[];
+const K='amigo-secreto-2026',SITE='https://fabricioz500gu.github.io/amigo-secreto/';
+const lacrar=o=>{let s='';new TextEncoder().encode(JSON.stringify(o)).forEach((x,i)=>s+=String.fromCharCode(x^K.charCodeAt(i%K.length)));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let envios=load('as-envios',[]),enviados=load('as-enviados',{});
+function showEnvios(){
+  $('sortear').textContent=envios.length?'Refazer o sorteio':'Fazer o sorteio';
+  $('sInfo').textContent=envios.length?`Sorteio feito com ${envios.length} pessoas. Toque em cada nome e depois na setinha de enviar no WhatsApp. A mensagem leva só um link: você não vê quem a pessoa tirou.`:'';
+  $('envios').replaceChildren(...envios.map(e=>{const l=document.createElement('li'),a=document.createElement('a');a.className='wa'+(enviados[e.fone]?' sent':'');a.href=e.wa;a.target='_blank';a.rel='noopener';a.textContent=e.nome+(enviados[e.fone]?' — enviado':'');a.onclick=()=>{enviados[e.fone]=1;save('as-enviados',enviados);setTimeout(showEnvios,300)};l.append(a);return l}));
+}
+$('sortear').addEventListener('click',()=>{
+  if(ok.length<3)return alert(`São necessários pelo menos 3 cadastros certos. Agora há ${ok.length}.`);
+  if(envios.length&&!confirm('Já existe um sorteio. Fazer outro? Só faça isso se ainda não enviou nenhum link, porque os links antigos continuam mostrando o resultado antigo.'))return;
+  if(!envios.length&&!confirm(`Fazer o sorteio com ${ok.length} pessoas?`))return;
+  const p=[...ok];
+  for(let i=p.length-1;i>0;i--){const r=new Uint32Array(1);crypto.getRandomValues(r);const j=r[0]%(i+1);[p[i],p[j]]=[p[j],p[i]]}
+  envios=p.map((de,i)=>{const para=p[(i+1)%p.length];const primeiro=de.nome.split(' ')[0];
+    const msg=`Olá ${primeiro}! O sorteio do amigo secreto foi feito. Toque no link para ver quem você tirou (não mostre para ninguém):\n${SITE}#r=${lacrar({a:primeiro,n:para.nome,g:para.g})}`;
+    return{nome:de.nome,fone:de.fone,wa:`https://wa.me/55${de.fone}?text=${encodeURIComponent(msg)}`}}).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  enviados={};save('as-envios',envios);save('as-enviados',enviados);showEnvios();
+});
+showEnvios();
 
 function draw(){
   const blocos=$('msgs').value.replace(/\r/g,'').split(/\*?AMIGO SECRETO - CADASTRO\*?/i).slice(1);
@@ -69,7 +104,7 @@ function draw(){
     por.set(fone||nome+sob,{nome:`${nome} ${sob}`.trim()||'Sem nome',fone,g,erros});
   }
   const todos=[...por.values()].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
-  const ok=todos.filter(p=>!p.erros.length),bad=todos.filter(p=>p.erros.length);
+  ok=todos.filter(p=>!p.erros.length);const bad=todos.filter(p=>p.erros.length);
   $('nOk').textContent=ok.length;$('nBad').textContent=bad.length;
   $('ok').replaceChildren(...bad.map(p=>li('bad',p.nome,'Problema: '+p.erros.join(', ')+'. Peça para enviar de novo.')),
     ...ok.map(p=>li('ok',p.nome,p.g.map(([x,v])=>`${x} (${brl(v)})`).join(' · '))));
